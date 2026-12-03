@@ -1,6 +1,7 @@
 // pnpm data:links — fetch each artist's links from MusicBrainz into data/upstream/musicbrainz.json (spec: PROD-20, DATA-4).
 // Reads the `musicbrainzId` of every artist in data/curated/artists.json. Keeps one link of each kind the artist
-// page shows, from relations that have not ended.
+// page shows, from relations that have not ended. When MusicBrainz does not answer for an artist, the artist keeps
+// the links from the last run, with a warning, so that a MusicBrainz outage does not stop the weekly sync (DATA-4c).
 // Usage: node scripts/data/links.ts
 
 import { LINK_KINDS, type LinkKind } from "../../src/data/schema.ts";
@@ -67,12 +68,63 @@ async function links(mbid: string): Promise<{ kind: LinkKind; url: string }[]> {
   }
 }
 
-const artists = await readJson<{ musicbrainzId: string | null }[]>(new URL("curated/artists.json", ROOT));
-const out: Record<string, { kind: LinkKind; url: string }[]> = {};
-for (const { musicbrainzId } of artists) {
-  if (!musicbrainzId || out[musicbrainzId]) continue;
-  out[musicbrainzId] = await links(musicbrainzId);
-  await sleep(SPACING_MS);
+type Links = { kind: LinkKind; url: string }[];
+
+/** After this many artists in a row without an answer, MusicBrainz is taken to be down and is not asked again. */
+const GIVE_UP_AFTER = 3;
+
+/**
+ * The links of every MusicBrainz ID, in order. An ID MusicBrainz does not answer for keeps its links from `previous`
+ * and is listed in `stale`; a new ID without an answer is left out, so `pnpm data:build` reports it.
+ */
+export async function collectLinks(
+  mbids: string[],
+  fetchLinks: (mbid: string) => Promise<Links>,
+  previous: Record<string, Links>,
+): Promise<{ links: Record<string, Links>; stale: string[]; errors: string[] }> {
+  const links: Record<string, Links> = {};
+  const stale: string[] = [];
+  const errors: string[] = [];
+  let failedInARow = 0;
+  for (const mbid of new Set(mbids)) {
+    if (failedInARow < GIVE_UP_AFTER) {
+      try {
+        links[mbid] = await fetchLinks(mbid);
+        failedInARow = 0;
+        continue;
+      } catch (error) {
+        failedInARow++;
+        errors.push(error instanceof Error ? error.message : String(error));
+      }
+    }
+    stale.push(mbid);
+    const kept = previous[mbid];
+    if (kept) links[mbid] = kept;
+  }
+  return { links, stale, errors };
 }
-await writeJson(new URL("upstream/musicbrainz.json", ROOT), out);
-console.log(`Fetched links for ${Object.keys(out).length} MusicBrainz artists.`);
+
+if (import.meta.main) {
+  const artists = await readJson<{ musicbrainzId: string | null }[]>(new URL("curated/artists.json", ROOT));
+  const file = new URL("upstream/musicbrainz.json", ROOT);
+  const previous = await readJson<Record<string, Links>>(file).catch(() => ({}));
+  const mbids = artists.flatMap((a) => (a.musicbrainzId ? [a.musicbrainzId] : []));
+  const result = await collectLinks(
+    mbids,
+    async (mbid) => {
+      const found = await links(mbid);
+      await sleep(SPACING_MS);
+      return found;
+    },
+    previous,
+  );
+  await writeJson(file, result.links);
+  console.log(`Fetched links for ${Object.keys(result.links).length - result.stale.length} MusicBrainz artists.`);
+  if (result.stale.length > 0) {
+    // A warning annotation in GitHub Actions, so the run shows it without failing.
+    const prefix = process.env.GITHUB_ACTIONS ? "::warning::" : "warning: ";
+    console.log(
+      `${prefix}MusicBrainz did not answer (${result.errors.join("; ")}). ${result.stale.length} artists keep the links of the last run.`,
+    );
+  }
+}
