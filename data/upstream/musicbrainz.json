@@ -678,6 +678,10 @@
       "url": "http://www.alrtmusic.com/"
     },
     {
+      "kind": "bandcamp",
+      "url": "https://alrt.bandcamp.com/"
+    },
+    {
       "kind": "spotify",
       "url": "https://open.spotify.com/artist/4XH5qVwKcWRS0Z6tr85exf"
     },
