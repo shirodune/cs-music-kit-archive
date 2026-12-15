@@ -18839,10 +18839,10 @@
       {
         "audio": {
           "path": "/noisestorm_01/wonround.mp3",
-          "sha256": "9e65deab2d1ff1d00f5b0b4c71855c43d4d2216063d61552187ef34537a51134"
+          "sha256": "1c2880c44a4489d3af5a5f63a5b03cedd394e41c80dc83996b9a4156ddbeb353"
         },
         "cue": "wonround",
-        "durationSec": 6.735,
+        "durationSec": 8.642,
         "file": "wonround",
         "take": null
       },
@@ -18869,20 +18869,20 @@
       {
         "audio": {
           "path": "/noisestorm_01/roundmvpanthem_01.mp3",
-          "sha256": "6aababcba9ab6e171f52fc54157963af248c4df2bb94cdc7bd3354c149eb3bff"
+          "sha256": "5f6bb1bf400aa86d050c8fc789f906b1c94580727641be8c84250bd202c1d1a2"
         },
         "cue": "roundmvpanthem",
-        "durationSec": 6.735,
+        "durationSec": 8.642,
         "file": "roundmvpanthem_01",
         "take": 1
       },
       {
         "audio": {
           "path": "/noisestorm_01/roundmvpanthem_02.mp3",
-          "sha256": "50fd74066b86d3f89ab64d00c8fcfb7ab7212daf311d43dcbad824d2bdd6168f"
+          "sha256": "8250cc9530112d5fb316e18587a8f3496f0a8a975cf3d72c758155b3e5838147"
         },
         "cue": "roundmvpanthem",
-        "durationSec": 6.722,
+        "durationSec": 8.642,
         "file": "roundmvpanthem_02",
         "take": 2
       },

@@ -9733,7 +9733,7 @@
       ]
     },
     {
-      "durationSec": 6.735011,
+      "durationSec": 8.641973,
       "event": "Music.MVPPreview",
       "files": [
         "roundmvpanthem_01",
@@ -9818,7 +9818,7 @@
       ]
     },
     {
-      "durationSec": 6.735011,
+      "durationSec": 8.641973,
       "event": "Music.WonRound",
       "files": [
         "wonround"
@@ -9839,7 +9839,7 @@
       ]
     },
     {
-      "durationSec": 6.735011,
+      "durationSec": 8.641973,
       "event": "Music.MVPAnthem",
       "files": [
         "roundmvpanthem_01",
