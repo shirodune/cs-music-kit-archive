@@ -5152,12 +5152,12 @@
     "crc": "003ba1fbd6"
   },
   "sounds/music/noisestorm_01/roundmvpanthem_01.vsnd_c": {
-    "bytes": 118270,
-    "crc": "001a400e99"
+    "bytes": 156239,
+    "crc": "0012bf344f"
   },
   "sounds/music/noisestorm_01/roundmvpanthem_02.vsnd_c": {
-    "bytes": 119110,
-    "crc": "0070a47532"
+    "bytes": 158755,
+    "crc": "00e5bbde3b"
   },
   "sounds/music/noisestorm_01/roundtenseccount.vsnd_c": {
     "bytes": 188145,
@@ -5176,8 +5176,8 @@
     "crc": "00ec82534a"
   },
   "sounds/music/noisestorm_01/wonround.vsnd_c": {
-    "bytes": 118261,
-    "crc": "003be32711"
+    "bytes": 156961,
+    "crc": "00348fcc6b"
   },
   "sounds/music/noisia_01/bombplanted.vsnd_c": {
     "bytes": 811223,

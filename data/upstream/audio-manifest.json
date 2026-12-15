@@ -5350,14 +5350,14 @@
     "sha256": "bca12eb43ce97d25be0d995071387a02836eaf2880693eafbf6eba0352a8166e"
   },
   "noisestorm_01/roundmvpanthem_01.mp3": {
-    "bytes": 116895,
-    "durationSec": 6.735,
-    "sha256": "6aababcba9ab6e171f52fc54157963af248c4df2bb94cdc7bd3354c149eb3bff"
+    "bytes": 154864,
+    "durationSec": 8.642,
+    "sha256": "5f6bb1bf400aa86d050c8fc789f906b1c94580727641be8c84250bd202c1d1a2"
   },
   "noisestorm_01/roundmvpanthem_02.mp3": {
-    "bytes": 117736,
-    "durationSec": 6.722,
-    "sha256": "50fd74066b86d3f89ab64d00c8fcfb7ab7212daf311d43dcbad824d2bdd6168f"
+    "bytes": 157380,
+    "durationSec": 8.642,
+    "sha256": "8250cc9530112d5fb316e18587a8f3496f0a8a975cf3d72c758155b3e5838147"
   },
   "noisestorm_01/roundtenseccount.mp3": {
     "bytes": 186770,
@@ -5380,9 +5380,9 @@
     "sha256": "d4fa6cb69f544f1859aa4133ecb56856d52c10487d19ac27889270cc7b993a9b"
   },
   "noisestorm_01/wonround.mp3": {
-    "bytes": 116902,
-    "durationSec": 6.735,
-    "sha256": "9e65deab2d1ff1d00f5b0b4c71855c43d4d2216063d61552187ef34537a51134"
+    "bytes": 155602,
+    "durationSec": 8.642,
+    "sha256": "1c2880c44a4489d3af5a5f63a5b03cedd394e41c80dc83996b9a4156ddbeb353"
   },
   "noisia_01/bombplanted.mp3": {
     "bytes": 810423,
