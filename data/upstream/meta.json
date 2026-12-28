@@ -1,20 +1,20 @@
 {
-  "fetchedAt": "2026-12-15T02:12:23.396Z",
+  "fetchedAt": "2026-12-21T15:42:59.605Z",
   "sources": {
     "csgoApi": {
       "branch": "main",
       "repo": "ByMykel/CSGO-API",
-      "sha": "0d29bef82b601c790bb5507792e743385c1dbcef"
+      "sha": "6f469548677f3746f28145cd862437b8b836eff1"
     },
     "fileTracker": {
       "branch": "main",
       "repo": "ByMykel/counter-strike-file-tracker",
-      "sha": "2a1dc03df8fca564896e967ac666d342c78b59d6"
+      "sha": "cbb1b0568594b3bde2cfad89b0a960aa520614a1"
     },
     "gameTracking": {
       "branch": "master",
       "repo": "SteamTracking/GameTracking-CS2",
-      "sha": "02649c8c6f7520efc20baa3c4fb4588cf8668e60"
+      "sha": "980913a311f4f425dc4fdd2f01571d135aa04472"
     }
   }
 }
