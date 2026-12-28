@@ -345,6 +345,10 @@
       "url": "https://music.apple.com/ca/artist/1614258187"
     },
     {
+      "kind": "soundcloud",
+      "url": "https://soundcloud.com/bornemusicc"
+    },
+    {
       "kind": "youtube",
       "url": "https://www.youtube.com/channel/UCgQINnYDDlrn8zpeSb4E9Ow"
     }
@@ -745,7 +749,7 @@
     },
     {
       "kind": "apple-music",
-      "url": "https://music.apple.com/gb/artist/416213737"
+      "url": "https://music.apple.com/us/artist/416213737"
     },
     {
       "kind": "soundcloud",
